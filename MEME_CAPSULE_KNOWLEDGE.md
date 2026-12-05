@@ -85,7 +85,7 @@
 ### Q1: What is Meme Capsule?
 **Meme Capsule** is an anti-algorithm, single-action meme delivery platform engineered for immediate entertainment without feeds, doomscrolling, or social clutter.
 - **Public Mobile Product:** A native Android application (`com.meme.capsule`, current version `v3.7` / `versionCode 28`) available on Google Play. Built with React 19, Vite 6, Tailwind CSS v4, and Capacitor 8, it operates like a digital arcade vending machine: tapping the **`HIT ME`** button dispenses exactly one hand-screened, high-variance meme onto a 4-card 3D perspective spring stack.
-- **Public Web Platform:** A multi-page, statically prerendered web platform at [https://memecapsule.wtf](https://memecapsule.wtf) featuring a live interactive drop preview simulator (with an upfront 10-meme FIFO prefetch buffer and Google Play install bumper), 3D interactive phone mockups with authentic WebP screenshots, Section 04.5 "Under the Hood" technical transparency, an official `/about` Press Kit, and Google AdSense monetization (`meme1`).
+- **Public Web Platform:** A multi-page, statically prerendered web platform at [https://memecapsule.wtf](https://memecapsule.wtf) featuring a live interactive drop preview simulator (with an upfront 10-meme FIFO prefetch buffer and Google Play install bumper), 3D interactive phone mockups with authentic WebP screenshots, Section 04.5 "Under the Hood" technical transparency, a dedicated `/about` page (entity definition, quick facts, and official channels), and Google AdSense monetization (`meme1`).
 - **Developer / Serverless Edge Backend:** A serverless edge architecture on Cloudflare Pages (`https://meme-capsule-eww.pages.dev`), Cloudflare D1 (SQLite database), and Cloudflare R2 (media bucket), coupled with Neo-Brutalist internal tools for human multi-judge curation (`/curate`), admin database syncing (`/admin`), user safety moderation (`/reports`), and AI-assisted pre-evaluation (`/ai-judge`).
 
 ### Q2: Why does Meme Capsule exist?
@@ -112,7 +112,7 @@ Modern internet culture is trapped inside social media feeds (Instagram, TikTok,
    - Tapping **SHARE** opens the Neo-Brutalist Share Bottom Sheet with live thumbnail preview, an auto-attached promotional message with Google Play Store download link, and 6 animated social media SVG dispatch buttons (WhatsApp, Instagram, Facebook, X, Telegram, Discord).
 2. **Public Web Flow (`memecapsule.wtf`):**
    - Visitors explore an authentic live drop preview simulator powered by an upfront 10-meme FIFO prefetch buffer. After 10 drops, a conversion lockout bumper prompts Google Play app installation with UTM campaign tracking.
-   - Visitors can tilt 3D interactive phone mockups showcasing real WebP screenshots, open a full-resolution lightbox zoom modal, review technical breakdowns under Section 04.5 "Under the Hood", access the official Press Kit on `/about`, and consult an expanded 15-question FAQ.
+   - Visitors can tilt 3D interactive phone mockups showcasing real WebP screenshots, open a full-resolution lightbox zoom modal, review technical breakdowns under Section 04.5 "Under the Hood", explore the brand overview and official channels on `/about`, and consult the FAQ.
 3. **Internal Backend Flow:**
    - Unreviewed memes ingested into Cloudflare D1 and R2 storage are assigned `status = 'archived'`, `is_active = 0`, and `curation_status = NULL` (Uncurated Backlog).
    - Human curators review memes in `/curate` using Layer 0 keyboard shortcuts (`K` Keep, `E` Exclude, `D` Duplicate, `L` Review Later).
@@ -135,7 +135,7 @@ Modern internet culture is trapped inside social media feeds (Instagram, TikTok,
 - **Cyberpunk Acid Glitch Mode:** High-saturation chromatic aberration theme toggle with CRT scanlines.
 - **Section 04.5 Under the Hood:** Technical transparency section detailing the 5,000+ meme library, Reddit feed safety mechanics, and zero-tracking privacy architecture.
 - **Expanded 15-Question FAQ:** Search-optimized accordion backed by `FAQPage` Schema.org JSON-LD markup.
-- **Dedicated About & Press Kit (`/about`):** Entity definition, quick facts grid, one-liner copy kit with copy-to-clipboard buttons, and downloadable brand assets.
+- **Dedicated About Page (`/about`):** Entity definition, quick facts grid, official verified social channels (`AboutOfficialChannels`), and download CTA (Press Kit copy/asset section removed for future redesign).
 - **Google AdMob & AdSense Monetization:** Mobile interstitial ads on natural screen transitions (shifting between Vault, Settings, Mood Boards, Home with 30s cooldown) + rewarded ads for bonus drops; web banner ad unit `meme1` (`slot 6291908699`, `ca-pub-2093403233028868`).
 - **Pro Tier In-App Purchase:** One-time upgrade (`remove_ads_forever` via `@capgo/native-purchases`) unlocking Zero Ads, Unlimited Vault, and permanent Triple Drop access.
 - **Multi-Judge Consensus & SuperAdmin Arbitration:** Human curation engine (`/curate`) with Layer 0 keyboard navigation and binding consensus arbitration.
@@ -243,7 +243,7 @@ The Meme Capsule engineering ecosystem is organized into **three distinct, decou
 │  Tech: Capacitor 8, React 19, │ │ Tech: React 18, Vite 5,       │ │         pages.dev             │
 │        Tailwind CSS v4, Java  │ │        Tailwind v3, SSR-Prerender│ Tech: Cloudflare Pages, D1 SQL,│
 │  Target: Android Google Play  │ │ Target: Desktop/Mobile Web    │ │        R2 CDN, React 19 Tools │
-│  Version: v2.7 (code 18)      │ │ Focus: Conversion & Press Kit │ │ Target: Curators, Admins, API │
+│  Version: v2.7 (code 18)      │ │ Focus: Conversion & Brand     │ │ Target: Curators, Admins, API │
 └───────────────────────────────┘ └───────────────────────────────┘ └───────────────────────────────┘
 ```
 
@@ -254,7 +254,7 @@ The Meme Capsule engineering ecosystem is organized into **three distinct, decou
 2. **Promotional, Press & Web Platform (`memecapsule.wtf`):**
    - Multi-page web repository deployed on GitHub Pages with custom domain DNS routing.
    - Built with React 18, Vite 5, Tailwind CSS v3, and static HTML prerendering via `vite-plugin-prerender`.
-   - Focus: Live interactive drop preview simulator (upfront 10-meme FIFO prefetch buffer + lockout bumper), 3D phone mockups with authentic WebP screenshots and lightbox zoom, Kage-inspired atmospheric UI, Section 04.5 Under the Hood, `/about` Press Kit, 15-question accordion FAQ, Formspree contact form, and Google AdSense monetization (`meme1`).
+   - Focus: Live interactive drop preview simulator (upfront 10-meme FIFO prefetch buffer + lockout bumper), 3D phone mockups with authentic WebP screenshots and lightbox zoom, Kage-inspired atmospheric UI, Section 04.5 Under the Hood, `/about` brand overview & official channels, accordion FAQ, Resend edge contact form, and Google AdSense monetization (`meme1`).
 3. **Serverless Edge Backend, Database & Internal Workbenches (This Repository):**
    - Deployed on Cloudflare Pages (`https://meme-capsule-eww.pages.dev`).
    - Built with Cloudflare Pages Functions, Cloudflare D1 (SQLite), Cloudflare R2 (media bucket), and internal React 19 Neo-Brutalist workbenches.
@@ -590,10 +590,20 @@ Located in `src/components/MemePreview.tsx`, `src/components/MemeStack.tsx`, `sr
   - Expanded web preview session limit to a full 10 memes (`MAX_SESSION_MEMES = 10`).
   - Users can experience all 10 unhinged drops sequentially through gesture swiping (Right to Keep, Left to Skip, Up to Vault) or arrow keys.
   - Upon completing all 10 swipes, the deck transitions cleanly into an authentic Neo-Brutalist "All 10 Memes Dropped" completion state with direct Google Play install CTA.
-- **Eager Prefetch & Progressive Pipeline:**
-  - Eagerly fetches the first 2 candidate memes concurrently on "OPEN CAPSULE" click for instantaneous mounting.
-  - Sequentially streams memes #3 through #10 via background progressive prefetch loop (`startProgressivePrefetch`) without blocking main thread animations.
-  - Backfilled with 10 verified 200 OK Cloudflare R2 fallback objects (including `Db5adb1w0rf.webp`, `C7VeMb0tjUg.jpg`, `DbXOjEERFrR.jpg`) to guarantee a non-breaking offline fallback experience.
+- **Concurrent Batch Loading & Pre-Warmed Queue Architecture:**
+  - Initializes the 10-meme preview stack with pre-warmed fallback memes so the queue is never undefined across any of the 4 deck positions.
+  - Concurrently batch-fetches all 10 live candidate memes via `Promise.all` on component mount and warms the browser image cache upfront.
+  - Completely eliminated the sequential prefetch loop, eager loading shimmers, and the "PREFETCHING DROP..." placeholder card.
+  - Primary CTA ("HIT ME") click mounts the 4-card 3D perspective spring stack instantly with zero network delay.
+- **Streamlined App Highlights & Primary CTA:**
+  - Inscribed primary CTA button with "HIT ME" replacing "OPEN CAPSULE" for direct arcade-action consistency with the mobile application.
+  - Streamlined App Highlights in footer to four focused truths: Android Only, Free to use, No Sign up required, and Occasional Ads.
+- **Copy Refresh & Sectional Microcopy Alignment:**
+  - Hero Subtitle: "Experience the internet the way it was supposed to be: Chaotic, Fun & random. No AI. No algorithm. Just pure memes and the people who actually get them."
+  - Feature Cards: ONE BUTTON ("Just one button. One tap. Teleports you into internet chaos."), CURATED CHAOS ("Handpicked memes served with pinch of randomness."), MEME VAULT with Lucide `Vault` icon ("Save memes into Vault: Your personal offline Kuber ka Khazana."), and ZERO SIGN-UP REQUIRED ("No sign-up required to start. Open the app and dive straight into the drops.").
+  - Section 03 Screenshots Subtext: Updated to "Peek-a-boo!".
+- **Rolling Updates Timeline (`src/constants/changelog.ts`):**
+  - Updated with official v3.8 (Build 30) milestones: "PHONE GALLERY & DOCKED REACTIONS" (Vault photo gallery overhaul, docked reaction picker above action bar, Reddit community attribution) and "ZERO-REPEAT ENGINE & PUSH DROPS" (dual-registry deduplication engine, FCM push notification deep-linking, resilient sharing lifecycle retention), alongside v3.6 – v3.7 ratings and prior releases.
 - **4-Card 3D Perspective Spring Stack (`@react-spring/web` & `@use-gesture/react`):**
   - Maintains a 4-card physical stack with realistic depth perspective (z-distance, y-offset, scale scaling, and shadow layering).
   - Dedicated spring physics per card with zero drag recoil or side-page pulling during swipe flings.
@@ -642,8 +652,8 @@ The platform implements full client-side routing and static build prerendering a
   > *Reactivation Checklist:* To restore this page to the public site, follow the 6-step checklist in `AGENT_RULES.md`: (1) uncomment route in `src/App.tsx`, (2) uncomment links in `Navbar.tsx` desktop and mobile, (3) uncomment link in `Footer.tsx`, (4) add `'/editorial'` to `routes` in `vite.config.ts`, (5) uncomment in `public/sitemap.xml`, and (6) restore CTA target in `src/pages/ContentGuidelines.tsx`.
 - **Content Guidelines (`/guidelines`):** Transparent editorial guidelines defining core principles, zero-tolerance prohibitions (hate speech, harassment, doxxing, non-consensual imagery), comedic taxonomy, and expedited DMCA takedown procedures.
 - **How It Works (`/how-it-works`):** Standalone route featuring detailed system architecture and anti-algorithm delivery philosophy.
-- **FAQ (`/faq`):** Standalone route housing an exhaustive 15-question accordion grid (`src/constants/faq.ts`) with quick back-navigation and direct app download banners.
-- **About & Press Kit (`/about`):** Dedicated route featuring official Entity Definition, Quick Facts Grid, One-Liner Copy Kit with instant clipboard copy, and downloadable brand assets (logos, OG banners).
+- **FAQ (`/faq`):** Standalone route housing an accordion grid (`src/constants/faq.ts`) with quick back-navigation and direct app download banners. Streamlined to remove the internal algorithm philosophy and rolling FIFO prefetch engine items.
+- **About (`/about`):** Dedicated route featuring official Entity Definition, Quick Facts Grid, Official Channels (`AboutOfficialChannels`), and download CTA. The Press Kit section (one-liner copy kit `DESCRIPTIONS` with `CopyButton`, and downloadable App Logo & OG Banner brand asset cards) was completely removed from the website (to be improved and re-added later), along with Press Kit references in `vite.config.ts`, `public/llms.txt`, `src/pages/Terms.tsx`, and `AGENT_RULES.md`.
 - **Meet the Team (`/team`):** Dedicated team page attributing core engineering leadership:
   - **Pratham Pandey:** Lead Frontend Developer & Original Ideator
   - **Anmol Verma:** Lead Backend Developer
@@ -871,7 +881,7 @@ All three codebases share a unified **Neo-Brutalist Cyber-Arcade** design langua
 | **Promo Web (`.wtf`)** | 3D Interactive Phone Mockups (WebP) | `[IMPLEMENTED]` | `Screenshots.tsx` (5 authentic WebP captures + lightbox) |
 | **Promo Web (`.wtf`)** | Kage Atmospheric UI (Preloader, Cursor) | `[IMPLEMENTED]` | `Preloader.tsx`, `CustomCursor.tsx`, `ScrollRail.tsx` |
 | **Promo Web (`.wtf`)** | How It Works & Transparency (`/how-it-works`)| `[IMPLEMENTED]` | `HowItWorksPage.tsx` & `HowItWorksDetail.tsx` |
-| **Promo Web (`.wtf`)** | Dedicated About, Press Kit & Team Pages | `[IMPLEMENTED]` | `/about`, `/team` (Leadership & downloadable assets) |
+| **Promo Web (`.wtf`)** | Dedicated About & Team Pages | `[IMPLEMENTED]` | `/about` (entity overview, quick facts, official channels; Press Kit removed for future redesign), `/team` |
 | **Promo Web (`.wtf`)** | Standalone 15-Question FAQ Route (`/faq`) | `[IMPLEMENTED]` | `FAQPage.tsx`, `faq.ts` (Rich snippet accordions) |
 | **Promo Web (`.wtf`)** | Resend Edge API Contact Function | `[IMPLEMENTED]` | `functions/api/contact.ts` + `ContactForm.tsx` |
 | **Promo Web (`.wtf`)** | Google AdSense Unit `meme1` | `[IMPLEMENTED]` | `AdBanner.tsx` (`slot 6291908699`, deferred load) |
@@ -1000,7 +1010,7 @@ ECOSYSTEM STRUCTURE:
 
 2. PUBLIC WEB PLATFORM (memecapsule.wtf):
    - Tech: React 18, Vite 5, Tailwind CSS v3, React Router DOM v6, static HTML prerendering (vite-plugin-prerender with ReactSSRRenderer) on GitHub Pages.
-   - Core Features: Live Drop Simulator (upfront 10-meme FIFO prefetch buffer + lockout bumper with Play Store UTM tracking), 3D interactive phone mockups (5 authentic WebP captures + lightbox zoom), Kage atmospheric UI (Preloader, CustomCursor, GrainOverlay, Vignette, ScrollRail), Section 04.5 Under the Hood, /about Press Kit (copy kit & brand downloads), /privacy policy, Formspree contact form (xwlenwzr with privacy consent), Google AdSense unit meme1 (slot 6291908699, ca-pub-2093403233028868), and SEO/GEO (llms.txt, Schema.org).
+   - Core Features: Live Drop Simulator (upfront 10-meme FIFO prefetch buffer + lockout bumper with Play Store UTM tracking), 3D interactive phone mockups (5 authentic WebP captures + lightbox zoom), Kage atmospheric UI (Preloader, CustomCursor, GrainOverlay, Vignette, ScrollRail), Section 04.5 Under the Hood, /about (entity overview, quick facts & official channels; Press Kit removed), /privacy policy, Resend edge contact form, Google AdSense unit meme1 (slot 6291908699, ca-pub-2093403233028868), and SEO/GEO (llms.txt, Schema.org).
 
 3. SERVERLESS EDGE BACKEND & INTERNAL WORKBENCHES (meme-capsule-eww.pages.dev - This Repo):
    - Tech: Cloudflare Pages Functions, Cloudflare D1 (SQLite with additive migrations through 025), Cloudflare R2 (bucket memes, $0.00 egress).
