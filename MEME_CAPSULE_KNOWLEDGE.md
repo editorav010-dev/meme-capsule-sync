@@ -974,6 +974,12 @@ Located in `functions/api/contact.ts` and `src/components/ContactForm.tsx`:
    - `public/sitemap.xml`: Cleaned of fragment URLs (e.g. `/#features`), listing exclusively 200 OK standalone prerendered URLs (`/`, `/how-it-works`, `/faq`, `/about`, `/team`, `/privacy`) with accurate `<lastmod>` timestamps.
    - Elimination of SPA 404 redirect dependency through comprehensive static prerender files for all routes.
 
+### 4.11 v3.9 Vertical Reels Promo ("One meme's day", 2026-12-12)
+- **Output:** `reel-v39-2026-12-12/`: `reel.mp4` (1080x1920, 19.4s, 30fps, -13.6 LUFS, cover baked as frame 0), `cover.jpg`, `share-copy.txt` (Reels caption listing the v3.9 features), editable film `film/index.html` (motionmaxxing runtime), `film/NOTE.md` (gates + sources), `film/build-audio.sh`.
+- **Concept:** a fast-scrolling feed jams on the HIT ME slab; the press turns the slab into the meme card; one real meme then shows the v3.9 features: the reaction dock (💀), the Vault phone gallery + swipe preview/filmstrip, MORE → SHARE → WhatsApp, and the new slim branded share header (3.28), which grows into the end lockup ("FREE ON GOOGLE PLAY").
+- **Sources:** real memes from `/api/random-meme` (2 crude ones excluded); UI rebuilt in HTML from the APK's `App.tsx`, `ShareModal.tsx` (icons/colours), `VaultPreviewSheet.tsx` and `shareBrandedImage.ts` tokens, cross-checked against the 2026-12-06 captures; Anton throughout. Music: bundled ende.app "Business Moves vol. 9". No VO.
+- **Claims:** no library-size numbers, no "no ads", no version text on screen; "what's new" lives in the caption.
+
 ---
 
 ## 5. PART C: DEVELOPER / INTERNAL BACKEND & EDGE INFRASTRUCTURE
