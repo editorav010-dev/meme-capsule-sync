@@ -937,10 +937,7 @@ The platform implements full client-side routing and static build prerendering a
 - **How It Works (`/how-it-works`):** Standalone route featuring detailed system architecture and anti-algorithm delivery philosophy.
 - **FAQ (`/faq`):** Standalone route housing an accordion grid (`src/constants/faq.ts`) with quick back-navigation and direct app download banners. Streamlined to remove the internal algorithm philosophy and rolling FIFO prefetch engine items.
 - **About (`/about`):** Dedicated route titled *"About Us — The Chaos. The App. The Tale."*, structured into responsive Neo-Brutalist hierarchy blocks (`01` two-column desktop / stacked mobile Origin Story & Core Loop cards with the `"Pratham, Faraz & Anmol"` founders credit linked to `/team`, `02` *"THERE'S MORE TO THIS THAN MEMES."* pink manifesto card, `03` *"THAT'S ABOUT IT. FOR NOW."* banner + *"Information for NERDS:"* 6-card spec grid, `04` `AboutOfficialChannels`, framed Google Play CTA, and bottom nav). Global `:root` color tokens in `src/index.css` drive `.channel-card` and footer `.chaos-btn` accents consistently across all routes. The Press Kit section remains completely removed for future redesign.
-- **Meet the Team (`/team`):** Dedicated team page attributing core engineering leadership:
-  - **Pratham Pandey:** Lead Frontend Developer & Original Ideator
-  - **Anmol Verma:** Lead Backend Developer
-  - **Faraz Ahmed:** Social Media & Marketing Lead
+- **Meet the Team (`/team`):** Implemented in `src/pages/Team.tsx` backed by `src/constants/team.ts` (`approved: boolean` per member, defaulting to `false`). Unapproved members render only in `import.meta.env.DEV` and are pruned at build/prerender time via `teamApprovalGatePlugin` in `vite.config.ts` from production HTML, JS bundles, JSON-LD, and `llms.txt` / `llms-full.txt` (`TEAM_REVIEW.md` tracks verification items, omitted/private fields, and the `"How Meme Capsule started"` section; `team/process-photos.sh` handles EXIF-stripped 800x800 and 400x400 square WebP portrait exports). Footer `FOLLOW THE CHAOS` label (`src/components/SocialConnect.tsx`) uses `<p>` for sequential heading order across pages.
 - **Terms of Service (`/terms`):** Store and ad-network compliant terms governing web usage, intellectual property, digital folklore fair use, disclaimers, liability limits, and dispute resolution.
 - **Privacy Policy (`/privacy`):** Store-compliant disclosures covering Google Analytics 4, mandatory Google AdSense and DoubleClick cookie disclosures (including opt-outs via `google.com/settings/ads` and `aboutads.info`), AdMob identifiers, zero personal data collection, and local storage data deletion. Includes a canonical link referencing `https://memecapsule.wtf/privacy` to prevent crawler duplicate URL warnings against `public/privacy.html`.
 
@@ -963,12 +960,13 @@ Located in `functions/api/contact.ts` and `src/components/ContactForm.tsx`:
 ### 4.10 Search, Generative & AI Engine Optimization (SEO, GEO & AEO)
 1. **Schema.org Structured Data (JSON-LD):**
    - `WebSite` (`@id: #website`): Canonical entity definition and site search actions.
-   - `Organization` (`@id: #organization`): Canonical engineering team attribution linking to verified GitHub and Google Play profiles.
+   - `Organization` (`@id: #organization`): Canonical organization entity linking dynamically to approved founders (`founder`) when published.
+   - `Person` (`/team#<member-id>`): Emitted dynamically on `/team` for approved members (`name`, `jobTitle`, `description`, `sameAs`, `worksFor -> #organization`; never includes emails).
    - `MobileApplication` (`@id: #app`): Directly linked to Google Play package `com.meme.capsule`, free price rating ($0), and Android OS.
    - `FAQPage`: Formats all 15 FAQ questions into Google SERP rich snippet expandable accordions.
 2. **Generative Engine Optimization (GEO):**
-   - `public/llms.txt`: Concise executive summary and manifest for AI engines.
-   - `public/llms-full.txt`: Deep architectural context for AI search engines (ChatGPT Search, Perplexity, Claude, Gemini).
+   - `public/llms.txt`: Concise executive summary, manifest, and dynamically synced `## Team` section for AI engines.
+   - `public/llms-full.txt`: Deep architectural context and dynamically synced `## Team` section for AI search engines (ChatGPT Search, Perplexity, Claude, Gemini).
    - `public/robots.txt`: Explicitly whitelists frontier AI scrapers (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`).
 3. **Google Search Console & Indexing Hygiene:**
    - `public/sitemap.xml`: Cleaned of fragment URLs (e.g. `/#features`), listing exclusively 200 OK standalone prerendered URLs (`/`, `/how-it-works`, `/faq`, `/about`, `/team`, `/privacy`) with accurate `<lastmod>` timestamps.
