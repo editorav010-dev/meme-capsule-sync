@@ -1063,8 +1063,10 @@ Token-protected control center (`ADMIN_API_TOKEN`):
 - **SQL Runner & Live Telemetry Logs:** Token-protected raw SQLite execution (`POST /api/admin/sql`) plus centralized `system_event_logs` and `admin_notifications` tabs.
 
 ### 5.7 Token-Gated Safety Moderation & Blacklisting (`/reports`)
-Backend Phases 1 and 2 passed local tests on 2026-12-19. Production rollout remains unverified.
+Backend Phases 1–3 passed local tests on 2026-12-19. Production rollout remains unverified.
 
+- Phase 3 hardens public `POST /api/report`. Send JSON up to 8 KiB with an absolute HTTP(S) `meme_url`, `author`, a supported `reason` and a 64-hex `device_id`. The server hashes legacy UUIDv4 identifiers and canonicalizes older reason labels. It uses server receipt time regardless of the optional client timestamp.
+- Migration 037 indexes reports by device and creation time. For 24 hours, retries with the same device, target and category return the original `report_id` and `duplicate: true`. Use the normalized URL for reports without an ID. D1 allows 10 new reports per device in a rolling hour. Per-isolate burst caps are 60 requests per edge IP and 30 valid attempts per device per minute. Respect HTTP 429 and `Retry-After`. Individual devices are self-identified.
 - The admin-token protected desk uses the linked catalog preview. Unlinked reports allow status changes only.
 - Permanent removal retains reports and resolves pending siblings in the D1 purge transaction. R2 cleanup follows. HTTP 202 with `cleanup_pending` means the database decision committed and storage cleanup remains outstanding.
 - Migration 035 supplies the report and typed blacklist tables and indexes. Blacklisting records the meme ID and available content hash. Unified intake checks hash bans.
