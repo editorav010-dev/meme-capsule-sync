@@ -1063,12 +1063,16 @@ Token-protected control center (`ADMIN_API_TOKEN`):
 - **SQL Runner & Live Telemetry Logs:** Token-protected raw SQLite execution (`POST /api/admin/sql`) plus centralized `system_event_logs` and `admin_notifications` tabs.
 
 ### 5.7 Token-Gated Safety Moderation & Blacklisting (`/reports`)
-Backend Phase 1 was verified locally on 2026-12-19. Production rollout remains unverified.
+Backend Phases 1 and 2 passed local tests on 2026-12-19. Production rollout remains unverified.
 
 - The admin-token protected desk uses the linked catalog preview. Unlinked reports allow status changes only.
-- Permanent removal retains reports and resolves pending siblings in the D1 purge transaction. R2 cleanup follows. HTTP 202 with `cleanup_pending` requires storage verification.
+- Permanent removal retains reports and resolves pending siblings in the D1 purge transaction. R2 cleanup follows. HTTP 202 with `cleanup_pending` means the database decision committed and storage cleanup remains outstanding.
 - Migration 035 supplies the report and typed blacklist tables and indexes. Blacklisting records the meme ID and available content hash. Unified intake checks hash bans.
 - Mark NSFW resolves the selected report and invalidates delivery caches. Random, daily and catalog delivery exclude flagged memes by default.
+- Migration 036 adds reversible `moderation_holds`, append-only `moderation_actions` and leased `moderation_jobs`. Verify 035 and 036 before deploying Pages and the standalone curation maintenance worker. The desk blocks writes if it cannot verify the new tables.
+- Quarantine hides the meme from all public selection queries, including NSFW-inclusive requests. Restore releases only the hold. Neither operation changes curation, the report status or R2 objects. Existing direct links and downloads can still work. Daily and catalog caches check a D1 moderation revision on every read.
+- The desk sends the displayed report timestamp and hold ID for conflict detection. A decision and its history commit together. History records the shared admin role and optional notes, without individual identity claims.
+- The hourly worker retries up to three due cleanup jobs. The Storage cleanup queue supports manual retries with the same reference and R2 version checks. Five failed attempts, shared keys or unverified objects require review. Unfinished receipts survive pruning.
 
 ### 5.8 Multimodal AI Pre-Curator Loop (`/ai-judge` & NVIDIA NIM Llama 3.2 Vision)
 1. **Gemini Vision Pipeline (`/api/ai-judge/classify.ts`):** Multimodal Google Gemini Vision (`gemini-1.5-flash`) analyzes uploaded memes, extracting captions, evaluating humor mechanisms, and proposing tags.
