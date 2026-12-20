@@ -1063,7 +1063,10 @@ Token-protected control center (`ADMIN_API_TOKEN`):
 - **SQL Runner & Live Telemetry Logs:** Token-protected raw SQLite execution (`POST /api/admin/sql`) plus centralized `system_event_logs` and `admin_notifications` tabs.
 
 ### 5.7 Token-Gated Safety Moderation & Blacklisting (`/reports`)
-Backend Phases 1–5 passed local report tests through 2026-12-20. Production rollout remains unverified.
+Backend Phases 1–6 passed local report tests through 2026-12-20. Production rollout remains unverified.
+
+- Phase 6 keeps the desk token in memory, removes the legacy session-storage entry and locks on reload, page exit, unauthorized responses or 15 idle minutes. A fresh CSP nonce protects the desk. Queue summaries include the oldest pending time and counts aged at least 24 hours and seven days. Structured ingestion and moderation logs use fixed outcomes and HTTP status.
+- Redaction review requires a resolved or dismissed report at least 24 hours past creation and last update with no active meme hold. General search excludes device IDs. Admins can filter the privacy view by exact X-Report-Device-Hash header. Explicit confirmation and the displayed updated_at guard each irreversible redaction. Submitted metadata is cleared and a decision appended in the same transaction. The category, report and meme IDs, status, timestamps and immutable history remain. There is no automatic deletion or migration beyond 038.
 
 - Phase 5 accepts and filters all five Android report categories, including Violent or Dangerous Content. Release the handler and desk before the client. This change reuses the Phase 3 receipt and duplicate window and requires no additional schema changes.
 
