@@ -467,8 +467,8 @@ Registered on the Android WebView as `window.MemeCapsuleAndroid`:
   - Single-entry locked: once submitted, the DOB is saved to `localStorage('meme_capsule_user_dob')` alongside `meme_capsule_dob_confirmed_at` and can never be re-input or edited.
   - Displayed as a verified, locked badge in App Settings under "PRIVACY, LEGAL & ABOUT".
   - Canonical initial onboarding sequence: `Privacy Policy Consent -> Onboarding Guide -> Date of Birth Modal (18+) -> Main Home Deck`.
-- **Reporting Modal (`ReportModal.tsx`):** Users can report inappropriate content (`NSFW`, `Hate Speech`, `Harassment`, `Copyright`).
-- **Immediate Local Suppression:** Submitting a report triggers `POST /api/report` to Cloudflare Pages and immediately adds the meme ID to `localStorage('reported_memes')`. The client filtering loop (`fetchValidMeme()`) permanently drops reported memes from subsequent card drops.
+- **Reporting Modal (Phase 5, local)** offers offensive author, hate speech or harassment, NSFW, violent or dangerous content and other violations. The feed hides matching URLs and stable IDs immediately, including legacy URL blocks. Reporting removes the matching favorite. Unblocking only affects local visibility.
+- **Delivery** uses the installation hash and up to 20 pending reports in local storage. The foreground app retries temporary errors up to eight total attempts within 24 hours and honors Retry-After. A positive server receipt confirms delivery. Duplicates are shown separately. Privacy settings can cancel outstanding retries. Clearing all app data also removes the queue. Expired comments are discarded on the next run if the app was closed.
 
 ### 3.11 Google Play Store In-App Rating & Review Engine (`RatingModal.tsx`)
 To drive organic Google Play Store reviews while honoring the app's Neo-Brutalist design language and respectful UX philosophy:
@@ -1063,7 +1063,9 @@ Token-protected control center (`ADMIN_API_TOKEN`):
 - **SQL Runner & Live Telemetry Logs:** Token-protected raw SQLite execution (`POST /api/admin/sql`) plus centralized `system_event_logs` and `admin_notifications` tabs.
 
 ### 5.7 Token-Gated Safety Moderation & Blacklisting (`/reports`)
-Backend Phases 1–4 passed local tests through 2026-12-20. Production rollout remains unverified.
+Backend Phases 1–5 passed local report tests through 2026-12-20. Production rollout remains unverified.
+
+- Phase 5 accepts and filters all five Android report categories, including Violent or Dangerous Content. Release the handler and desk before the client. This change reuses the Phase 3 receipt and duplicate window and requires no additional schema changes.
 
 - Phase 4 opens the authenticated report desk on pending cases grouped by meme ID. Reports without a target stay separate. A case shows matching report and device counts, reasons, time range and hold state. Most devices sorts by distinct submitted IDs, volume and recency. Device IDs are self-reported. This order never triggers an automatic moderation action.
 - Review case opens all linked submissions with one canonical preview. Status changes and notes still target the selected report. The desk masks device IDs and retains the individual reports, quarantine and cleanup views.
