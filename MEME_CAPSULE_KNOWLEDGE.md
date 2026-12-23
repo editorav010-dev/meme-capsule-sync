@@ -496,6 +496,14 @@ To drive organic Google Play Store reviews while honoring the app's Neo-Brutalis
 - **On-Demand Settings Action:**
   - Users can manually access the rating modal at any time via the "RATE ON PLAY STORE" button on the Settings screen.
 
+### 3.11.1 Force Update & Remote Version Gate (`ForceUpdateModal.tsx` & `src/services/appUpdate.ts`)
+- **Native Version Bridge (`MainActivity.java`):** `MemeCapsuleDownloads` exposes `getVersionCode()` (`BuildConfig.VERSION_CODE`) and `getVersionName()` (`BuildConfig.VERSION_NAME`) to `window.MemeCapsuleAndroid`.
+- **Remote Check (`src/services/appUpdate.ts`):** Queries `GET https://meme-capsule-eww.pages.dev/api/app-config` on app mount and foreground resume (`visibilitychange` / `focus`, throttled to 30s unless currently forced), with `CapacitorHttp.get` native fallback. Fails open (`null`) when offline or on web preview without the native bridge so users are never locked out by network failures.
+- **Update Evaluation (`evaluateAndroidUpdate`):**
+  - **Force (`mode: 'force'`):** Triggered when `installedVersionCode < minVersionCode` OR (`forceUpdate === true && installedVersionCode < latestVersionCode`). Renders a full-screen non-dismissible `ForceUpdateModal` (`z-[2000]`), traps `Escape`, suppresses `RatingModal`, and prevents dismissal via Android hardware Back (`__memeCapsuleHandleBack` returns `false` to let system exit/minimize without dismissing the gate).
+  - **Optional (`mode: 'optional'`):** Triggered when `installedVersionCode >= minVersionCode` and `< latestVersionCode` with `forceUpdate: false`. Renders a dismissible prompt (`[X]`, `MAYBE LATER`, hardware Back).
+  - **Store Dispatch:** Tapping `UPDATE ON GOOGLE PLAY` calls `openPlayStoreListing()` (`market://details?id=com.meme.capsule` with Play Store HTTPS fallback) or opens a sanitized custom HTTPS/market `storeUrl`.
+
 ### 3.12 Critical Engineering Guardrails & Styling Gotchas (Tailwind v4)
 1. **Tailwind CSS v4 `@theme` Spacing Token Gotcha (`src/index.css`):**
    - `src/index.css` defines custom spacing tokens (`--spacing-xs: 8px`, `--spacing-sm: 16px`, `--spacing-md: 24px`, `--spacing-lg: 40px`, `--spacing-xl: 64px`).
