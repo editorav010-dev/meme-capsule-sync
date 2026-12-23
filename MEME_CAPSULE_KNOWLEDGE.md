@@ -504,6 +504,11 @@ To drive organic Google Play Store reviews while honoring the app's Neo-Brutalis
   - **Optional (`mode: 'optional'`):** Triggered when `installedVersionCode >= minVersionCode` and `< latestVersionCode` with `forceUpdate: false`. Renders a dismissible prompt (`[X]`, `MAYBE LATER`, hardware Back).
   - **Store Dispatch:** Tapping `UPDATE ON GOOGLE PLAY` calls `openPlayStoreListing()` (`market://details?id=com.meme.capsule` with Play Store HTTPS fallback) or opens a sanitized custom HTTPS/market `storeUrl`.
 
+### 3.11.2 Funky Branded Loading Animation (`CapsuleLoader.tsx`)
+- Reusable GPU-composited loader (`full`, `splash`, and `compact` variants) using the app logo (`/assets/meme_capsule_app_icon_design.png`) and theme CSS variables (`--color-primary-container`, `--color-secondary-container`, `--color-tertiary-container`) so it automatically adapts across all unlockable store themes.
+- Features a rotating comic sunburst, expanding pop shockwave rings, counter-rotating dashed ring, orbiting comic sparks, floating `POP!`/`DANK` badges, squash-and-stretch grooving logo badge, bouncing letter-by-letter wordmark, signal equalizer ticker, and candy-striped progress bar.
+- Wired into `screen === 'loading'` (`full`), cold-start app launch (`splash`, skipped on warm resume / share handoff and kept at `z-[1500]` below `ForceUpdateModal` at `z-[2000]`), and `MemeCard` image loading (`compact`). Full `prefers-reduced-motion` support included.
+
 ### 3.12 Critical Engineering Guardrails & Styling Gotchas (Tailwind v4)
 1. **Tailwind CSS v4 `@theme` Spacing Token Gotcha (`src/index.css`):**
    - `src/index.css` defines custom spacing tokens (`--spacing-xs: 8px`, `--spacing-sm: 16px`, `--spacing-md: 24px`, `--spacing-lg: 40px`, `--spacing-xl: 64px`).
