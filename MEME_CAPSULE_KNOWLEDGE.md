@@ -504,6 +504,11 @@ To drive organic Google Play Store reviews while honoring the app's Neo-Brutalis
   - **Optional (`mode: 'optional'`):** Triggered when `installedVersionCode >= minVersionCode` and `< latestVersionCode` with `forceUpdate: false`. Renders a dismissible prompt (`[X]`, `MAYBE LATER`, hardware Back).
   - **Store Dispatch:** Tapping `UPDATE ON GOOGLE PLAY` calls `openPlayStoreListing()` (`market://details?id=com.meme.capsule` with Play Store HTTPS fallback) or opens a sanitized custom HTTPS/market `storeUrl`.
 
+### 3.11.2 Continuous 10-Meme Sliding-Window Prefetch Buffer (`src/utils/prefetchPolicy.ts` & `src/App.tsx`)
+- Replaced the legacy 60%-consumption refill threshold (`FIFO_REFILL_TRIGGER_SIZE = 4`) and blocking `Promise.allSettled` wave runner with a continuous sliding-window refill engine capped strictly at `PIPELINE_TARGET_SIZE = STACK_BATCH_SIZE = 10` ready unseen memes ahead of the active card.
+- Every single consumed meme (`10 -> 9`) immediately triggers 1 replacement fetch (`queueLength + activeWorkers <= 10`). Fast scrolling scales smoothly up to `MAX_PREFETCH_CONCURRENCY = 4` independent workers with zero wave barrier (as soon as any worker finishes, it immediately updates `memeQueueRef.current` synchronously and tops up the next slot).
+- Includes a `MAX_CONSECUTIVE_PREFETCH_FAILURES = 4` circuit breaker (reset on user swipe or foreground return) and skips burning duplicates / overflow candidates in `seenMemeUrlsRef`. Settings label updated to `10-MEME ROLLING PREFETCH BUFFER`. Unit tested in `tests/prefetchPolicy.test.ts`.
+
 ### 3.12 Critical Engineering Guardrails & Styling Gotchas (Tailwind v4)
 1. **Tailwind CSS v4 `@theme` Spacing Token Gotcha (`src/index.css`):**
    - `src/index.css` defines custom spacing tokens (`--spacing-xs: 8px`, `--spacing-sm: 16px`, `--spacing-md: 24px`, `--spacing-lg: 40px`, `--spacing-xl: 64px`).
