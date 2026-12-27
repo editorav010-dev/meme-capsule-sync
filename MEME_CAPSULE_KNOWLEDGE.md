@@ -862,6 +862,13 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
 - **Updated Binaries (`builds/`):**
   - Rebuilt debug APK, release APK, and release AAB (`meme-capsule-debug.apk`, `app-release.apk`, `meme-capsule-latest.apk`, `meme-capsule-v3.9.apk`, `app-release.aab`, `meme-capsule-v3.9.aab`).
 
+### 3.29 Google Play Store Listing Images & Feature Graphic (`design/play-store/`)
+- **Deliverables:**
+  - `design/play-store/upload/`: 8 RGB PNG phone screenshots (`1080 × 1920`, zero transparency) + `banner-1024x500.png` (`1024 × 500`, RGB PNG, zero transparency) built deterministically via HTML/SVG + headless Chrome using `Anton` headlines and `Space Grotesk` subtitles on rotating app-palette flat backgrounds (`#9B30FF`, `#F4C300`, `#DD0061`, `#00E5FF`, `#131313`, `#ADFF2F`, `#FFB1C0`, `#FF5722`).
+  - `design/play-store/app-screens/`: 11 real app captures (`1170 × 2400`, `390 × 800 @ 3×`) taken from the unmodified Vite dev server with mocked endpoints and 12 original copyright-free vector meme fixtures (Meme card, `HIT ME` home, reactions dock, Meme Vault grid, Vault Preview Sheet, Mood Boards `ALL PINS (9)`, Create Mood Board modal, Settings themes, Cyber Cyan home, Acid Green card, Share sheet).
+  - `design/play-store/source/`: Reproducible scripts (`generate-sample-memes.mjs`, `capture-screens.mjs`, `render-store-assets.mjs`), local font files (`Anton-Regular.ttf`, `SpaceGrotesk.ttf`), `sample-memes/`, and `contact-sheet-200px.png`.
+- **Store set order:** (1) `ONE TAP. ONE MEME.`, (2) `TAP FOR A DROP`, (3) `REACT YOUR WAY`, (4) `SAVE YOUR FAVORITES`, (5) `SWIPE YOUR VAULT`, (6) `GROUP BY MOOD`, (7) `PICK ANY COLOR`, (8) `SWITCH YOUR THEME` (showing the live Cyber Cyan theme; all 5 color kits are free in `ThemePicker.tsx`). No third-party logos, prices, store badges, or invented features. Zero app source files modified.
+
 ---
 
 ## 4. PART B: PROMOTIONAL, PRESS & WEB PLATFORM (`memecapsule.wtf`)
