@@ -1028,18 +1028,18 @@ Located in `functions/api/contact.ts` and `src/components/ContactForm.tsx`:
 
 ### 5.1 Serverless Edge Infrastructure (Cloudflare Pages Functions)
 The backend is completely serverless, deployed on Cloudflare Pages (`https://meme-capsule-eww.pages.dev`):
-- **`GET /api/random-meme`**: Fetches a random approved meme record from D1 with strict CORS headers (`Access-Control-Allow-Origin: *`).
-- **`GET /api/daily-meme`**: Deterministically selects the curated daily meme based on the current UTC date.
-- **`GET /api/app-config`**: Public remote Android version-gate configuration (`minVersionCode`, `latestVersionCode`, `latestVersionName`, `forceUpdate`, `title`, `message`, `storeUrl`) returning `Cache-Control: no-store, no-cache, must-revalidate` and standard CORS headers (`GET, OPTIONS`). Reads through `ANALYTICS_KV` (`public:app_config:v1`, 300s TTL, 0 D1 reads when warm) backed by D1 `app_config` with a fail-open fallback to `versionCode: 31` / `"3.9"` if the table is missing or D1 is unavailable.
+- **`GET /api/random-meme`** & **`GET /api/memes/random`**: Fetch a random approved meme record from D1 with strict CORS headers (`Access-Control-Allow-Origin: *`) and `Cache-Control: no-store, no-cache, must-revalidate`.
+- **`GET /api/daily-meme`**: Deterministically selects the curated daily meme based on the current UTC date via KV read-through cache (`corpusCache.ts`) with `Cache-Control: public, max-age=300, s-maxage=900`.
+- **`GET /api/app-config`**: Public remote Android version-gate configuration (`minVersionCode`, `latestVersionCode`, `latestVersionName`, `forceUpdate`, `title`, `message`, `storeUrl`) returning `Cache-Control: no-store, no-cache, must-revalidate` and standard CORS headers (`GET, OPTIONS`). Reads through `ANALYTICS_KV` (`public:app_config:v1`, 300s TTL, 0 D1 reads when warm, invalidated/written-through on admin update) backed by D1 `app_config` with a fail-open fallback to `versionCode: 31` / `"3.9"` if the table is missing or D1 is unavailable.
 - **`POST /api/like`**: Atomically increments `likes_count` for a given meme ID in D1.
-- **`POST /api/events`**: Ingests batched telemetry events into the D1 event queue.
+- **`POST /api/events`**: Retired/terminal stub (`no-store`).
 - **`POST /api/report`**: Receives user safety reports and logs them in `meme_reports`.
-- **`/reports`**: Serves the standalone HTML/CSS moderation dashboard for reviewing flagged content.
-- **`/api/cat/*` & `/api/curate/*`**: Authenticated endpoints serving the multi-judge curation system.
-- **`/api/admin/*`**: Token-protected administrative endpoints for storage syncing, SQL execution, retained analytics management, and durable bulk intake (`/api/admin/ingestion/*`).
+- **`/reports`**: Serves the standalone HTML/CSS moderation dashboard for reviewing flagged content, with lazy thumbnails and optimistic status/quarantine updates with rollback on server rejection.
+- **`/api/cat/*` & `/api/curate/*`**: Authenticated endpoints serving the multi-judge curation system, using batched D1 reads (`env.DB.batch` / `Promise.all`) and chunked `WHERE meme_id IN (...)` lookups.
+- **`/api/admin/*`**: Token-protected administrative endpoints for storage syncing, SQL execution, and durable bulk intake (`/api/admin/ingestion/*`), with batched D1 writes (`verify`, `backfill`, `run-ai`) and bounded R2 ghost scans (`ghosts.ts`).
 
-### 5.2 Cloudflare D1 Database Schemas & 5-State Mutually Exclusive Corpus (Migrations 000–033)
-Meme Capsule uses Cloudflare D1 (serverless SQLite). The repository schema has evolved through additive migrations up to `033` (`000_complete_setup.sql` through `033_bot_schedules_and_rolling_batches.sql`), establishing a strictly mutually exclusive **5-State Corpus Architecture** (`Migration 029`), Single-AI-Judge transition (`Migration 027`), durable rolling batch ingestion (`Migrations 025, 028, 031–033`), Android analytics (`Migrations 015–021`), and notification rotation snapshots (`Migrations 021–024, 026, 030`).
+### 5.2 Cloudflare D1 Database Schemas & 5-State Mutually Exclusive Corpus (Migrations 000–047)
+Meme Capsule uses Cloudflare D1 (serverless SQLite). The repository schema has evolved through additive migrations up to `047` (`000_complete_setup.sql` through `047_performance_indexes.sql`), establishing a strictly mutually exclusive **5-State Corpus Architecture** (`Migration 029`), Single-AI-Judge transition (`Migration 027`), durable rolling batch ingestion (`Migrations 025, 028, 031–033`), retired app analytics tables (`Migrations 015–021`, `040`), notification Control Room tables (`Migrations 021–024, 026, 030, 043`), `app_config` (`Migrations 044–045`), and covering performance indexes (`Migrations 046–047`: `memes`, `meme_analytics`, `meme_events`, `meme_reports`, `cat_decisions`, `cat_consensus`).
 
 #### The 5-State Mutually Exclusive Corpus (`corpus_status`):
 All transitions must execute through the single authoritative state writer (`functions/_shared/corpus.ts::transitionMeme`) and intake entrypoint (`functions/_shared/intake.ts::intakeMeme`), statically verified by `scripts/check-state-writers.ts` (`TOTAL = draft + archive + active + conflict + excluded`):
