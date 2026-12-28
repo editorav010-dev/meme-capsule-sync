@@ -869,6 +869,12 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
   - `design/play-store/source/`: Reproducible scripts (`generate-sample-memes.mjs`, `capture-screens.mjs`, `render-store-assets.mjs`), local font files (`Anton-Regular.ttf`, `SpaceGrotesk.ttf`), `sample-memes/`, and `contact-sheet-200px.png`.
 - **Store set order:** (1) `ONE TAP. ONE MEME.`, (2) `TAP FOR A DROP`, (3) `REACT YOUR WAY`, (4) `SAVE YOUR FAVORITES`, (5) `SWIPE YOUR VAULT`, (6) `GROUP BY MOOD`, (7) `PICK ANY COLOR`, (8) `SWITCH YOUR THEME` (showing the live Cyber Cyan theme; all 5 color kits are free in `ThemePicker.tsx`). No third-party logos, prices, store badges, or invented features. Zero app source files modified.
 
+### 3.30 Client Performance Pass: App-Config Caching & Image Lazy-Loading
+- **Caching rarely-changing remote config (`src/services/appUpdate.ts`, `src/App.tsx`, `tests/appUpdate.test.ts`):** Added a 15-minute `localStorage` TTL cache (`meme_capsule_app_config_cache_v1`, keyed by endpoint) inside `checkAndroidAppUpdate()` with `clearAppConfigCache()` and `{ forceRefresh }` bypass. Cached `force` states are never reused so lifting a force-update gate takes effect immediately. `App.tsx` passes `forceRefresh: forceNow || isCurrentlyForced`.
+- **Lazy-loading & async decoding across images (`src/components/VaultPreviewSheet.tsx`, `src/components/RewardPacks.tsx`, `src/RedditInfoModal.tsx`, `src/UnpinModal.tsx`, `src/ShareModal.tsx`, `src/components/MemeCard.tsx`, `src/App.tsx`):** Updated `VaultPreviewSheet` filmstrip thumbnails to `loading={Math.abs(idx - activeIndex) <= 3 ? 'eager' : 'lazy'}` so up to 100 saved items no longer load all at once; added `loading="lazy" decoding="async"` to `RewardPacks`, `RedditInfoModal`, `UnpinModal`, and `ShareModal` previews; added `decoding="async"` to Vault grid, Mood Boards masonry, `MemeCard`, pin target thumbnail, and active deck preloader.
+- **Optimistic UI audit:** Confirmed `toggleLike`, `toggleFavorite`, `toggleMemeOnBoard`, `removeMoodBoard`, `handleReaction`, and content reporting (`ReportModal.tsx` + `reportDelivery.ts`) already update UI state locally before background network delivery.
+- **Verification:** `npm run lint` passed, `npm run test:monetization` passed (7 files, 109 tests including new cache/bypass test), `npm run build` succeeded in 1.73s.
+
 ---
 
 ## 4. PART B: PROMOTIONAL, PRESS & WEB PLATFORM (`memecapsule.wtf`)
