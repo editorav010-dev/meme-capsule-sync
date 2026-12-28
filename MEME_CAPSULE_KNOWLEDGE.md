@@ -1004,6 +1004,24 @@ Located in `functions/api/contact.ts` and `src/components/ContactForm.tsx`:
 - **Sources:** real memes from `/api/random-meme` (2 crude ones excluded); UI rebuilt in HTML from the APK's `App.tsx`, `ShareModal.tsx` (icons/colours), `VaultPreviewSheet.tsx` and `shareBrandedImage.ts` tokens, cross-checked against the 2026-12-06 captures; Anton throughout. Music: bundled ende.app "Business Moves vol. 9". One Kokoro `af_heart` VO line on the hook: "Your feed never ends. This one does." ("does" lands on the HIT ME press).
 - **Claims:** no library-size numbers, no "no ads", no version text on screen; "what's new" lives in the caption.
 
+### 4.12 Targeted Frontend Performance Pass (2026-12-28)
+- **Lazy-Loading & Explicit Dimensions Across All 9 Routes:**
+  - Verified all `<img>` / `<picture>` tags across `/`, `/live-drop/`, `/about/`, `/team/`, `/faq/`, `/how-it-works/`, `/privacy/`, `/terms/`, and `/guidelines/` (zero missing `width`/`height` attributes in prerendered `dist/` HTML).
+  - Kept above-the-fold logo/preloader/hero badge eager (`decoding="async"` added to `Hero.tsx` Play Store badge); added explicit `loading={isFirst ? 'eager' : 'lazy'}` + `fetchPriority={isFirst ? 'high' : undefined}` to `Team.tsx` portraits.
+  - Added explicit `width`/`height` to `MemeCard.tsx` and all three dynamic `<img>` renders inside `DemoAppShell.tsx` (Vault grid, Mood Boards grid, and lightbox preview).
+- **Caching & Freshness (`public/_headers`, `src/utils/memeDimensions.ts`):**
+  - Confirmed immutable 1-year caching on Vite hashed `/assets/*` and `/*.woff2`, and 30-day SWR caching on `/screenshots/*` and static media; added `/live-drop/` trailing-slash Early Hints rule in `public/_headers`.
+  - Upgraded `memeDimensionCache` in `src/utils/memeDimensions.ts` to persist valid sniffed dimensions in `sessionStorage` (`mc_meme_dims_cache_v1`) with a 30-minute TTL and 200-entry cap (never caching timeout/error fallbacks).
+  - Explicitly passed `{ cache: 'no-store' }` to `/api/random-meme` in both `DemoAppShell.tsx` and `MemePreview.tsx` so random drops remain fresh.
+- **Eliminating Duplicate / N+1 Image Fetches (`DemoAppShell.tsx`, `MemePreview.tsx`, `MemeCard.tsx`):**
+  - Removed the eager 10-fallback `new Image()` preload storm on mount and the duplicate post-`Promise.all` `new Image()` preload loop (dimension sniffing already warms each chosen image once), plus skipped `sniffImageDimensions` when API payloads include `width`/`height`.
+  - Added `AbortController` cleanup on unmount (ignoring `AbortError` instead of triggering fallback fetches) and deduplicated fallback selection via `seenIds`.
+  - Removed duplicate `new Image()` probing in `MemeCard.tsx` (relying on the card `<img>` element's `onLoad`/`onError` and existing watchdog timer).
+- **Optimistic UI & Failure Safety (`DemoAppShell.tsx`, `ContactForm.tsx`):**
+  - Fixed stale-closure & double-click race in `DemoAppShell.tsx` `handleDownloadMeme` using `downloadsUsedRef`/`downloadingRef`, immediate `DOWNLOADING...` toast feedback, and rollback when both `fetch` and tab-open fallback fail.
+  - Hardened `ContactForm.tsx` with a 12s `AbortController` timeout, `aria-busy`, and `role="alert" aria-live="assertive"` error rollback banner while preserving user input.
+- **Verification:** `oxlint src` passed (0 errors, 3 pre-existing warnings in untouched files), `tsc --noEmit` passed, `npm run build` (including static SSR prerendering for all 9 routes) succeeded in 801ms.
+
 ---
 
 ## 5. PART C: DEVELOPER / INTERNAL BACKEND & EDGE INFRASTRUCTURE
