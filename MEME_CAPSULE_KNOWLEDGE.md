@@ -879,6 +879,10 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
 - The Android repository folder `brag-output-2026-12-30-210855/` contains `brag.mp4` (22 seconds, 1920 × 1080, 30 fps, H.264 and AAC stereo), its opening-frame poster `brag.jpg`, `share-copy.txt` and the editable HyperFrames project in `composition/`.
 - `capture.mjs` uses local Vite and Playwright with the original alarm meme fixture from `design/play-store/source/sample-memes/`. The film follows HIT ME, saving to the Meme Vault, opening the item and sharing via More. The Run Club exchange is fictional. The instrumental and interface effects accompany on-screen text without narration. No Android runtime or build changes.
 
+### 3.32 Android Instagram Reel — On a Sunday? (2026-12-30)
+- The vertical edit in `Meme-Capsule-Reel/` preserves the original landscape film. Deliverables include `Meme-Capsule-Reel.mp4` (36 seconds, 1080 × 1920, 30 fps, H.264, AAC stereo), `Reel-Cover.jpg`, `Meme-Capsule-Reel.srt` and `Instagram-caption.txt`.
+- The new cut opens on the 7 AM run invitation, uses English narration and on-screen copy, and follows the original Android captures from HIT ME through the Vault to the share sheet. The fictional chat ends with a 6 AM counteroffer. The editable HyperFrames composition, mix and export scripts are in the same folder. No changes to app behavior or binaries.
+
 ---
 
 ## 4. PART B: PROMOTIONAL, PRESS & WEB PLATFORM (`memecapsule.wtf`)
