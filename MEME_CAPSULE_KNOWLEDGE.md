@@ -875,6 +875,10 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
 - **Optimistic UI audit:** Confirmed `toggleLike`, `toggleFavorite`, `toggleMemeOnBoard`, `removeMoodBoard`, `handleReaction`, and content reporting (`ReportModal.tsx` + `reportDelivery.ts`) already update UI state locally before background network delivery.
 - **Verification:** `npm run lint` passed, `npm run test:monetization` passed (7 files, 109 tests including new cache/bypass test), `npm run build` succeeded in 1.73s.
 
+### 3.31 Android launch video — The 7 AM run (2026-12-30)
+- The Android repository folder `brag-output-2026-12-30-210855/` contains `brag.mp4` (22 seconds, 1920 × 1080, 30 fps, H.264 and AAC stereo), its opening-frame poster `brag.jpg`, `share-copy.txt` and the editable HyperFrames project in `composition/`.
+- `capture.mjs` uses local Vite and Playwright with the original alarm meme fixture from `design/play-store/source/sample-memes/`. The film follows HIT ME, saving to the Meme Vault, opening the item and sharing via More. The Run Club exchange is fictional. The instrumental and interface effects accompany on-screen text without narration. No Android runtime or build changes.
+
 ---
 
 ## 4. PART B: PROMOTIONAL, PRESS & WEB PLATFORM (`memecapsule.wtf`)
