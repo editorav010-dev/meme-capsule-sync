@@ -883,6 +883,10 @@ Settings was refactored from an ephemeral popup modal into an authentic first-cl
 - The vertical edit in `Meme-Capsule-Reel/` preserves the original landscape film. Deliverables include `Meme-Capsule-Reel.mp4` (36 seconds, 1080 × 1920, 30 fps, H.264, AAC stereo), `Reel-Cover.jpg`, `Meme-Capsule-Reel.srt` and `Instagram-caption.txt`.
 - The new cut opens on the 7 AM run invitation, uses English narration and on-screen copy, and follows the original Android captures from HIT ME through the Vault to the share sheet. The fictional chat ends with a 6 AM counteroffer. The editable HyperFrames composition, mix and export scripts are in the same folder. No changes to app behavior or binaries.
 
+### 3.33 Android Instagram Reel — Cat Crimes (2026-12-30)
+- `Meme-Capsule-Cat-Crimes/Cat-Crimes.mp4` is a separate 40-second Reel (1080 × 1920, 30 fps, H.264, AAC stereo). The folder includes `Cover.jpg`, `Cat-Crimes.srt`, `Instagram-caption.txt`, an editable HyperFrames composition and local capture, mix and export scripts.
+- The English voiceover opens with the $50 cat bed versus the box. Android UI captures use local sample data to show holding Like for the DEAD reaction, creating the Cat Crimes Mood Board from Pin, and viewing the saved meme. The theme picker shows all five free themes, followed by Cyber Cyan, Acid Green and Midnight Gold on the home screen. No app behavior or binaries changed for this Reel.
+
 ---
 
 ## 4. PART B: PROMOTIONAL, PRESS & WEB PLATFORM (`memecapsule.wtf`)
